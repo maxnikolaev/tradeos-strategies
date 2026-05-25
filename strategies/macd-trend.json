@@ -1,0 +1,32 @@
+{
+  "$schema": "../_schema/strategy.schema.json",
+  "name": "MACD Trend",
+  "slug": "macd-trend",
+  "version": "1.0.0",
+  "description": "Starter trend-following template built from EMA comparison blocks.",
+  "author": "TradeOS",
+  "tags": ["moex", "trend", "ema"],
+  "tf": "60m",
+  "symbols_hint": ["GAZP", "SBER"],
+  "nodes": [
+    {"id":"macd-inst","type":"instrument","position":{"x":80,"y":180},"data":{"symbol":"GAZP","timeframe":"60"}},
+    {"id":"macd-close","type":"close","position":{"x":320,"y":180},"data":{}},
+    {"id":"macd-fast","type":"ema","position":{"x":560,"y":110},"data":{"period":12}},
+    {"id":"macd-slow","type":"ema","position":{"x":560,"y":260},"data":{"period":26}},
+    {"id":"macd-compare","type":"compare","position":{"x":820,"y":180},"data":{"operator":">"}},
+    {"id":"macd-entry","type":"entry","position":{"x":1070,"y":140},"data":{"sizeMode":"percent","sizeValue":30,"entryMode":"single","stepCount":1,"stepPercents":[100]}},
+    {"id":"macd-strategy","type":"strategy","position":{"x":1320,"y":170},"data":{"combineMode":"OR"}},
+    {"id":"macd-results","type":"backtestResults","position":{"x":1570,"y":170},"data":{}}
+  ],
+  "edges": [
+    {"id":"macd-e1","source":"macd-inst","target":"macd-close","sourceHandle":"out:instrument:data","targetHandle":"in:instrument:data","type":"typed"},
+    {"id":"macd-e2","source":"macd-close","target":"macd-fast","sourceHandle":"out:number:value","targetHandle":"in:number:source","type":"typed"},
+    {"id":"macd-e3","source":"macd-close","target":"macd-slow","sourceHandle":"out:number:value","targetHandle":"in:number:source","type":"typed"},
+    {"id":"macd-e4","source":"macd-fast","target":"macd-compare","sourceHandle":"out:number:value","targetHandle":"in:number:a","type":"typed"},
+    {"id":"macd-e5","source":"macd-slow","target":"macd-compare","sourceHandle":"out:number:value","targetHandle":"in:number:b","type":"typed"},
+    {"id":"macd-e6","source":"macd-compare","target":"macd-entry","sourceHandle":"out:logic:signal","targetHandle":"in:logic:signal","type":"typed"},
+    {"id":"macd-e7","source":"macd-entry","target":"macd-strategy","sourceHandle":"out:strategy:entry","targetHandle":"in:strategy:entry","type":"typed"},
+    {"id":"macd-e8","source":"macd-strategy","target":"macd-results","sourceHandle":"out:strategy:strategy","targetHandle":"in:strategy:strategy","type":"typed"}
+  ],
+  "viewport": {"x":0,"y":0,"zoom":1}
+}

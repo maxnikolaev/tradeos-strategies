@@ -1,0 +1,31 @@
+{
+  "$schema": "../_schema/strategy.schema.json",
+  "name": "RSI Cross Basic",
+  "slug": "rsi-cross-basic",
+  "version": "1.0.0",
+  "description": "Starter RSI momentum workflow for MOEX equities.",
+  "author": "TradeOS",
+  "tags": ["moex", "rsi", "starter"],
+  "tf": "15m",
+  "symbols_hint": ["SBER", "GAZP"],
+  "nodes": [
+    {"id":"rsi-inst","type":"instrument","position":{"x":80,"y":180},"data":{"symbol":"SBER","timeframe":"15"}},
+    {"id":"rsi-close","type":"close","position":{"x":320,"y":180},"data":{}},
+    {"id":"rsi-ind","type":"rsi","position":{"x":560,"y":130},"data":{"period":14}},
+    {"id":"rsi-threshold","type":"constant","position":{"x":560,"y":280},"data":{"value":50}},
+    {"id":"rsi-compare","type":"compare","position":{"x":820,"y":180},"data":{"operator":">"}},
+    {"id":"rsi-entry","type":"entry","position":{"x":1070,"y":150},"data":{"sizeMode":"percent","sizeValue":25,"entryMode":"single","stepCount":1,"stepPercents":[100]}},
+    {"id":"rsi-strategy","type":"strategy","position":{"x":1320,"y":160},"data":{"combineMode":"OR"}},
+    {"id":"rsi-results","type":"backtestResults","position":{"x":1570,"y":160},"data":{}}
+  ],
+  "edges": [
+    {"id":"rsi-e1","source":"rsi-inst","target":"rsi-close","sourceHandle":"out:instrument:data","targetHandle":"in:instrument:data","type":"typed"},
+    {"id":"rsi-e2","source":"rsi-close","target":"rsi-ind","sourceHandle":"out:number:value","targetHandle":"in:number:source","type":"typed"},
+    {"id":"rsi-e3","source":"rsi-ind","target":"rsi-compare","sourceHandle":"out:number:value","targetHandle":"in:number:a","type":"typed"},
+    {"id":"rsi-e4","source":"rsi-threshold","target":"rsi-compare","sourceHandle":"out:number:value","targetHandle":"in:number:b","type":"typed"},
+    {"id":"rsi-e5","source":"rsi-compare","target":"rsi-entry","sourceHandle":"out:logic:signal","targetHandle":"in:logic:signal","type":"typed"},
+    {"id":"rsi-e6","source":"rsi-entry","target":"rsi-strategy","sourceHandle":"out:strategy:entry","targetHandle":"in:strategy:entry","type":"typed"},
+    {"id":"rsi-e7","source":"rsi-strategy","target":"rsi-results","sourceHandle":"out:strategy:strategy","targetHandle":"in:strategy:strategy","type":"typed"}
+  ],
+  "viewport": {"x":0,"y":0,"zoom":1}
+}

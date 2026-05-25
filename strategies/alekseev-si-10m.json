@@ -1,0 +1,17 @@
+{
+  "$schema": "../_schema/strategy.schema.json",
+  "name": "Alekseev SI 10m",
+  "slug": "alekseev-si-10m",
+  "version": "1.0.0",
+  "description": "Named-strategy preset for the SI continuous 10m Alekseev setup.",
+  "author": "TradeOS",
+  "tags": ["moex", "futures", "si", "named-strategy"],
+  "tf": "si10c",
+  "symbols_hint": ["SI"],
+  "nodes": [
+    {"id":"si-named-1","type":"named_strategy","position":{"x":180,"y":150},"data":{"name":"alekseev_si","defaults":{"symbol":"SI","tf":"si10c","initial_capital":100000,"atrLen":24,"atrK":1.6,"retraceFrac":0.5,"stopATR":1.0,"takeProfitR":2.0,"hardN":30},"tags":["moex","futures","si"],"author":"TradeOS"}},
+    {"id":"si-results","type":"backtestResults","position":{"x":560,"y":150},"data":{"startDate":"2026-04-26","endDate":"2026-05-26"}}
+  ],
+  "edges": [],
+  "viewport": {"x":0,"y":0,"zoom":1}
+}

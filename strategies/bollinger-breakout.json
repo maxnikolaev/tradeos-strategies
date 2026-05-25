@@ -1,0 +1,36 @@
+{
+  "$schema": "../_schema/strategy.schema.json",
+  "name": "Bollinger Breakout",
+  "slug": "bollinger-breakout",
+  "version": "1.0.0",
+  "description": "Starter Bollinger breakout graph for MOEX charts.",
+  "author": "TradeOS",
+  "tags": ["moex", "bollinger", "starter"],
+  "tf": "15m",
+  "symbols_hint": ["TATN", "TATNP"],
+  "nodes": [
+    {"id":"bb-inst","type":"instrument","position":{"x":60,"y":210},"data":{"symbol":"TATN","timeframe":"15"}},
+    {"id":"bb-close","type":"close","position":{"x":330,"y":210},"data":{}},
+    {"id":"bb-bands","type":"bollinger","position":{"x":570,"y":160},"data":{"period":20,"stdDev":2}},
+    {"id":"bb-cross-below","type":"crossBelow","position":{"x":840,"y":90},"data":{"mode":"close-based","detection":"crossover","highlightColor":"#ef4444","opacity":30}},
+    {"id":"bb-cross-above","type":"crossAbove","position":{"x":840,"y":310},"data":{"mode":"close-based","detection":"crossover","highlightColor":"#10b981","opacity":30}},
+    {"id":"bb-entry","type":"entry","position":{"x":1080,"y":90},"data":{"sizeMode":"percent","sizeValue":50,"entryMode":"single","stepCount":3,"stepPercents":[30,30,40]}},
+    {"id":"bb-tp","type":"tpExit","position":{"x":1080,"y":310},"data":{"requireProfit":false}},
+    {"id":"bb-strategy","type":"strategy","position":{"x":1330,"y":240},"data":{"combineMode":"OR"}},
+    {"id":"bb-results","type":"backtestResults","position":{"x":1590,"y":240},"data":{}}
+  ],
+  "edges": [
+    {"id":"bb-e1","source":"bb-inst","target":"bb-close","sourceHandle":"out:instrument:data","targetHandle":"in:instrument:data","type":"typed"},
+    {"id":"bb-e2","source":"bb-close","target":"bb-bands","sourceHandle":"out:number:value","targetHandle":"in:number:source","type":"typed"},
+    {"id":"bb-e3","source":"bb-close","target":"bb-cross-below","sourceHandle":"out:number:value","targetHandle":"in:number:a","type":"typed"},
+    {"id":"bb-e4","source":"bb-bands","target":"bb-cross-below","sourceHandle":"out:number:lower","targetHandle":"in:number:b","type":"typed"},
+    {"id":"bb-e5","source":"bb-close","target":"bb-cross-above","sourceHandle":"out:number:value","targetHandle":"in:number:a","type":"typed"},
+    {"id":"bb-e6","source":"bb-bands","target":"bb-cross-above","sourceHandle":"out:number:middle","targetHandle":"in:number:b","type":"typed"},
+    {"id":"bb-e7","source":"bb-cross-below","target":"bb-entry","sourceHandle":"out:logic:signal","targetHandle":"in:logic:signal","type":"typed"},
+    {"id":"bb-e8","source":"bb-entry","target":"bb-strategy","sourceHandle":"out:strategy:entry","targetHandle":"in:strategy:entry","type":"typed"},
+    {"id":"bb-e9","source":"bb-cross-above","target":"bb-tp","sourceHandle":"out:logic:signal","targetHandle":"in:logic:signal","type":"typed"},
+    {"id":"bb-e10","source":"bb-tp","target":"bb-strategy","sourceHandle":"out:strategy:tp","targetHandle":"in:strategy:tp","type":"typed"},
+    {"id":"bb-e11","source":"bb-strategy","target":"bb-results","sourceHandle":"out:strategy:strategy","targetHandle":"in:strategy:strategy","type":"typed"}
+  ],
+  "viewport": {"x":0,"y":0,"zoom":1}
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tradeos.space/schemas/strategy.schema.json",
+  "type": "object",
+  "required": ["name", "slug", "version", "description", "nodes", "edges"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "slug": { "type": "string", "pattern": "^[a-z0-9-]{1,80}$" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "description": { "type": "string", "maxLength": 5000 },
+    "author": { "type": "string", "maxLength": 100 },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string", "maxLength": 40 },
+      "maxItems": 10
+    },
+    "tf": { "type": "string", "enum": ["1m", "5m", "15m", "60m", "240m", "d", "si10c"] },
+    "symbols_hint": {
+      "type": "array",
+      "items": { "type": "string", "maxLength": 30 },
+      "maxItems": 20
+    },
+    "nodes": { "type": "array", "maxItems": 200 },
+    "edges": { "type": "array", "maxItems": 400 },
+    "viewport": {
+      "type": "object",
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "zoom": { "type": "number", "minimum": 0.1, "maximum": 5 }
+      },
+      "required": ["x", "y", "zoom"],
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
